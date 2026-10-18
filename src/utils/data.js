@@ -2,6 +2,17 @@ export const  projects = [
   // projects can be added an removed
   // if there are no projects, Projects section won't show up
   {
+    name: 'XentraLab',
+    Imgproject: 'https://www.xentralab.in/XentraLab-logo-3d.png',
+    description:
+      'A digital innovation and technology partner helping businesses build smarter workflows through AI training and data operations, automation, software development, and digital products.',
+    stack: ['AI Operations', 'Automation', 'Web Development', 'Digital Products'],
+    livePreview: 'https://www.xentralab.in/',
+    tagline: 'Innovate · Build · Scale',
+    category: 'AI · Technology · Digital Solutions',
+    isFeatured: true,
+  },
+  {
     name: 'StudentEnrollmentApp',
     Imgproject:
       'https://github.com/rohitchourey0809/yellow-owl-frontend/assets/97465195/067d3886-8a39-4c71-ba04-91998753ae05',

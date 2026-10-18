@@ -183,7 +183,7 @@ export default function Projects() {
           }}
 
 
-          className="
+          className={`
           group
           relative
           rounded-3xl
@@ -194,7 +194,8 @@ export default function Projects() {
           border-white/10
           hover:border-cyan-400/40
           transition
-          "
+          ${project.isFeatured ? "xl:col-span-2 border-cyan-400/30 shadow-[0_0_50px_rgba(34,211,238,0.08)]" : ""}
+          `}
 
         >
 
@@ -232,16 +233,16 @@ export default function Projects() {
 
               src={project.Imgproject}
 
-              alt={project.name}
+              alt={`${project.name} project preview`}
 
               fill
 
-              className="
-              object-cover
+              className={`
+              ${project.isFeatured ? "object-contain p-8 md:p-12" : "object-cover"}
               transition
               duration-700
               group-hover:scale-110
-              "
+              `}
 
             />
 
@@ -281,7 +282,7 @@ export default function Projects() {
 
               <FaStar/>
 
-              Featured
+              {project.isFeatured ? "Featured · Latest" : "Featured"}
 
             </span>
 
@@ -333,6 +334,18 @@ export default function Projects() {
               {project.name}
 
             </h3>
+
+            {project.tagline && (
+              <p className="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                {project.tagline}
+              </p>
+            )}
+
+            {project.category && (
+              <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-white/50">
+                {project.category}
+              </p>
+            )}
 
 
 
@@ -414,7 +427,7 @@ export default function Projects() {
             >
 
 
-              <a
+              {project.sourceCode && <a
 
                 href={project.sourceCode}
 
@@ -442,7 +455,7 @@ export default function Projects() {
 
                 GitHub
 
-              </a>
+              </a>}
 
 
 

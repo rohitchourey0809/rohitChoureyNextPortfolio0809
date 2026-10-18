@@ -19,6 +19,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "miro.medium.com",
       },
+      {
+        protocol: "https",
+        hostname: "www.xentralab.in",
+      },
     ],
   },
 };
