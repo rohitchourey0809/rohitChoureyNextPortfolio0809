@@ -66,9 +66,8 @@ function SkillCard({ skill, index }) {
       viewport={{ once: true }}
       transition={{ delay: index * 0.05 }}
       whileHover={{ y: -6, scale: 1.03 }}
-      className="group flex flex-col items-center gap-3 p-4 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 hover:border-cyan-400/30 transition-all duration-300 cursor-default"
+      className="group flex flex-col items-center gap-3 p-4 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 theme-card-hover transition-all duration-300 cursor-default"
     >
-      {/* Icon */}
       <div
         className="text-4xl transition-transform duration-300 group-hover:scale-110"
         style={{ color: skill.color }}
@@ -76,16 +75,14 @@ function SkillCard({ skill, index }) {
         {skill.icon}
       </div>
 
-      {/* Name */}
       <p className="text-sm font-medium text-gray-300 text-center leading-tight">
         {skill.name}
       </p>
 
-      {/* Progress Bar */}
       <div className="w-full">
         <div className="flex justify-between text-[10px] text-gray-500 mb-1">
           <span>Proficiency</span>
-          <span className="text-cyan-400 font-semibold">{skill.level}%</span>
+          <span className="text-[var(--accent-1)] font-semibold">{skill.level}%</span>
         </div>
         <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
           <motion.div
@@ -93,7 +90,10 @@ function SkillCard({ skill, index }) {
             whileInView={{ width: `${skill.level}%` }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: index * 0.05, ease: "easeOut" }}
-            className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"
+            className="h-full rounded-full"
+            style={{
+              backgroundImage: "linear-gradient(to right, var(--accent-1), var(--accent-2))",
+            }}
           />
         </div>
       </div>
@@ -105,11 +105,17 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-24 px-6 bg-[#050816] text-white overflow-hidden"
+      className="relative py-24 px-6 bg-[var(--background)] text-[var(--foreground)] overflow-hidden"
     >
       {/* Glow */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/15 blur-[120px] rounded-full" />
-      <div className="absolute bottom-0 right-0 w-64 h-64 bg-purple-500/10 blur-[100px] rounded-full" />
+      <div
+        className="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 blur-[120px] rounded-full pointer-events-none"
+        style={{ backgroundColor: "var(--glow-1)" }}
+      />
+      <div
+        className="absolute bottom-0 right-0 w-64 h-64 blur-[100px] rounded-full pointer-events-none"
+        style={{ backgroundColor: "var(--glow-2)" }}
+      />
 
       {/* Heading */}
       <motion.div
@@ -118,10 +124,10 @@ export default function Skills() {
         viewport={{ once: true }}
         className="text-center mb-14"
       >
-        <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-4">
+        <span className="inline-block px-4 py-1.5 rounded-full theme-accent-badge border text-sm font-medium mb-4">
           What I Know
         </span>
-        <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+        <h2 className="text-4xl md:text-5xl font-extrabold theme-gradient-text">
           Technical Skills
         </h2>
         <p className="text-gray-400 mt-4">

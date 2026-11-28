@@ -59,7 +59,7 @@ function TypewriterRole() {
   }, [displayed, deleting, roleIndex]);
 
   return (
-    <span className="text-cyan-400">
+    <span className="text-[var(--accent-1)]">
       {displayed}
       <span className="animate-pulse">|</span>
     </span>
@@ -79,18 +79,24 @@ export default function Profile() {
   return (
     <section
       id="profile"
-      className="relative min-h-screen flex items-center overflow-hidden px-6 py-28 bg-[#050816] text-white"
+      className="relative min-h-screen flex items-center overflow-hidden px-6 py-28 bg-[var(--background)] text-[var(--foreground)]"
     >
       {/* Background Glows */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-cyan-500/10 blur-[160px] rounded-full" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-purple-500/10 blur-[140px] rounded-full" />
+      <div
+        className="absolute top-0 left-1/4 w-[600px] h-[600px] blur-[160px] rounded-full pointer-events-none"
+        style={{ backgroundColor: "var(--glow-1)" }}
+      />
+      <div
+        className="absolute bottom-0 right-1/4 w-[400px] h-[400px] blur-[140px] rounded-full pointer-events-none"
+        style={{ backgroundColor: "var(--glow-2)" }}
+      />
 
       {/* Subtle grid pattern */}
       <div
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(34,211,238,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.5) 1px, transparent 1px)",
+            "linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
         }}
       />
@@ -121,7 +127,7 @@ export default function Profile() {
           {/* Name */}
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight tracking-tight mb-4">
             {name.split(" ")[0]}{" "}
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+            <span className="theme-gradient-text">
               {name.split(" ")[1]}
             </span>
           </h1>
@@ -133,16 +139,16 @@ export default function Profile() {
 
           {/* Location */}
           <p className="flex items-center gap-2 text-gray-500 text-sm mb-6">
-            <FaMapMarkerAlt className="text-cyan-400" />
+            <FaMapMarkerAlt className="text-[var(--accent-1)]" />
             {location}
           </p>
 
           {/* Bio */}
           <p className="text-gray-400 max-w-lg leading-relaxed text-base mb-8">
             I build scalable, high-performance web applications using{" "}
-            <span className="text-cyan-400 font-medium">React</span>,{" "}
-            <span className="text-cyan-400 font-medium">Next.js</span>,{" "}
-            <span className="text-cyan-400 font-medium">Node.js</span>, and
+            <span className="text-[var(--accent-1)] font-medium">React</span>,{" "}
+            <span className="text-[var(--accent-1)] font-medium">Next.js</span>,{" "}
+            <span className="text-[var(--accent-1)] font-medium">Node.js</span>, and
             modern backend technologies. Passionate about creating clean,
             user-focused digital experiences that drive real business results.
           </p>
@@ -151,7 +157,8 @@ export default function Profile() {
           <div className="flex flex-wrap gap-4 mb-8">
             <a
               href="#projects"
-              className="flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] transition-all duration-300"
+              className="flex items-center gap-2 px-7 py-3.5 rounded-xl theme-gradient-btn font-bold hover:scale-105 transition-all duration-300"
+              style={{ boxShadow: "0 0 25px var(--accent-glow)" }}
             >
               View Projects
               <FaArrowRight />
@@ -183,7 +190,7 @@ export default function Profile() {
               href={social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:text-blue-300 hover:border-blue-400/50 transition-all text-sm font-medium"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-[var(--accent-border)] text-[var(--accent-1)] hover:opacity-90 transition-all text-sm font-medium"
             >
               <FaLinkedin className="text-lg" />
               LinkedIn
@@ -198,10 +205,10 @@ export default function Profile() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 + i * 0.1 }}
-                className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center hover:border-cyan-400/30 transition"
+                className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center theme-card-hover transition"
               >
                 <div className="text-xl mb-1">{stat.icon}</div>
-                <h3 className="text-2xl font-black text-cyan-400">
+                <h3 className="text-2xl font-black text-[var(--accent-1)]">
                   {stat.value}
                 </h3>
                 <p className="text-xs text-gray-500 mt-0.5 leading-tight">
@@ -221,9 +228,9 @@ export default function Profile() {
         >
           {/* Floating Tech Badges */}
           {[
-            { label: "React ⚛️", pos: "top-8 left-0", delay: 0 },
-            { label: "Next.js ▲", pos: "bottom-24 right-0", delay: 0.5 },
-            { label: "Node.js 🟢", pos: "top-1/2 -right-4", delay: 1 },
+            { label: "React ⚛️", pos: "top-8 left-0" },
+            { label: "Next.js ▲", pos: "bottom-24 right-0" },
+            { label: "Node.js 🟢", pos: "top-1/2 -right-4" },
           ].map((badge, i) => (
             <motion.div
               key={i}
@@ -241,18 +248,24 @@ export default function Profile() {
 
           {/* Profile Ring + Image */}
           <div className="relative">
-            {/* Outer glow ring */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-500 blur-2xl opacity-20 scale-110" />
+            <div
+              className="absolute inset-0 rounded-full blur-2xl opacity-20 scale-110"
+              style={{
+                backgroundImage:
+                  "linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3))",
+              }}
+            />
 
-            {/* Spinning ring */}
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-[-8px] rounded-full border-2 border-dashed border-cyan-400/30"
+              className="absolute inset-[-8px] rounded-full border-2 border-dashed border-[var(--accent-border)]"
             />
 
-            {/* Profile Image */}
-            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-cyan-400/50 shadow-[0_0_60px_rgba(34,211,238,0.3)]">
+            <div
+              className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-[var(--accent-border)]"
+              style={{ boxShadow: "0 0 60px var(--accent-glow)" }}
+            >
               <Image
                 src={profileImage}
                 alt={name}
@@ -262,12 +275,11 @@ export default function Profile() {
               />
             </div>
 
-            {/* Experience badge */}
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.8 }}
-              className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-bold text-sm shadow-lg whitespace-nowrap"
+              className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full theme-gradient-btn font-bold text-sm shadow-lg whitespace-nowrap"
             >
               4+ Years Experience 🚀
             </motion.div>
@@ -288,7 +300,7 @@ export default function Profile() {
           transition={{ duration: 1.5, repeat: Infinity }}
           className="w-5 h-8 rounded-full border-2 border-gray-600 flex items-start justify-center pt-1.5"
         >
-          <div className="w-1 h-2 rounded-full bg-cyan-400" />
+          <div className="w-1 h-2 rounded-full bg-[var(--accent-1)]" />
         </motion.div>
       </motion.div>
     </section>

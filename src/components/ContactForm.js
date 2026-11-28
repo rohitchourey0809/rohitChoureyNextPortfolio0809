@@ -7,7 +7,6 @@ import {
   FaLinkedin,
   FaPaperPlane,
   FaMapMarkerAlt,
-  FaPhoneAlt,
 } from "react-icons/fa";
 import { useState } from "react";
 
@@ -17,37 +16,26 @@ const contactInfo = [
     title: "Email",
     value: "tech.rohitchourey@gmail.com",
     link: "mailto:tech.rohitchourey@gmail.com",
-    color: "cyan",
   },
   {
     icon: <FaGithub />,
     title: "GitHub",
     value: "github.com/rohitchourey0809",
     link: "https://github.com/rohitchourey0809",
-    color: "white",
   },
   {
     icon: <FaLinkedin />,
     title: "LinkedIn",
     value: "linkedin.com/in/rohitchourey0809",
     link: "https://www.linkedin.com/in/rohitchourey0809/",
-    color: "blue",
   },
   {
     icon: <FaMapMarkerAlt />,
     title: "Location",
     value: "Hyderabad, India",
     link: null,
-    color: "purple",
   },
 ];
-
-const colorMap = {
-  cyan: { bg: "bg-cyan-500/10", text: "text-cyan-400", border: "hover:border-cyan-400/40" },
-  blue: { bg: "bg-blue-500/10", text: "text-blue-400", border: "hover:border-blue-400/40" },
-  white: { bg: "bg-white/10", text: "text-gray-200", border: "hover:border-white/30" },
-  purple: { bg: "bg-purple-500/10", text: "text-purple-400", border: "hover:border-purple-400/40" },
-};
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -77,11 +65,17 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-24 px-6 bg-[#050816] text-white overflow-hidden"
+      className="relative py-24 px-6 bg-[var(--background)] text-[var(--foreground)] overflow-hidden"
     >
       {/* Glows */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/15 blur-[120px] rounded-full" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-purple-500/10 blur-[100px] rounded-full" />
+      <div
+        className="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 blur-[120px] rounded-full pointer-events-none"
+        style={{ backgroundColor: "var(--glow-1)" }}
+      />
+      <div
+        className="absolute bottom-0 right-0 w-72 h-72 blur-[100px] rounded-full pointer-events-none"
+        style={{ backgroundColor: "var(--glow-2)" }}
+      />
 
       {/* Heading */}
       <motion.div
@@ -90,10 +84,10 @@ export default function Contact() {
         viewport={{ once: true }}
         className="relative text-center mb-14"
       >
-        <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-4">
+        <span className="inline-block px-4 py-1.5 rounded-full theme-accent-badge border text-sm font-medium mb-4">
           Get In Touch
         </span>
-        <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+        <h2 className="text-4xl md:text-5xl font-extrabold theme-gradient-text">
           Contact Me
         </h2>
         <p className="text-gray-400 mt-4 max-w-xl mx-auto">
@@ -112,7 +106,6 @@ export default function Contact() {
           <h3 className="text-xl font-bold text-white mb-6">Let&apos;s Connect</h3>
 
           {contactInfo.map((item, index) => {
-            const c = colorMap[item.color] || colorMap.cyan;
             const Wrapper = item.link ? "a" : "div";
             return (
               <Wrapper
@@ -120,22 +113,21 @@ export default function Contact() {
                 href={item.link}
                 target={item.link ? "_blank" : undefined}
                 rel={item.link ? "noopener noreferrer" : undefined}
-                className={`flex items-center gap-4 p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 ${c.border} transition-all duration-300 group ${item.link ? "cursor-pointer" : "cursor-default"}`}
+                className={`flex items-center gap-4 p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 theme-card-hover transition-all duration-300 group ${
+                  item.link ? "cursor-pointer" : "cursor-default"
+                }`}
               >
-                <div
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl ${c.bg} ${c.text} flex-shrink-0 group-hover:scale-110 transition-transform`}
-                >
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-[var(--accent-soft)] text-[var(--accent-1)] flex-shrink-0 group-hover:scale-110 transition-transform">
                   {item.icon}
                 </div>
                 <div className="min-w-0">
                   <h4 className="font-semibold text-white text-sm">{item.title}</h4>
-                  <p className={`${c.text} text-sm truncate mt-0.5`}>{item.value}</p>
+                  <p className="text-[var(--accent-1)] text-sm truncate mt-0.5">{item.value}</p>
                 </div>
               </Wrapper>
             );
           })}
 
-          {/* Availability badge */}
           <div className="mt-6 p-5 rounded-2xl bg-green-500/5 border border-green-500/20">
             <div className="flex items-center gap-3">
               <div className="relative">
@@ -144,7 +136,9 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-green-400 font-semibold text-sm">Available for Work</p>
-                <p className="text-gray-500 text-xs mt-0.5">Open to full-time & freelance opportunities</p>
+                <p className="text-gray-500 text-xs mt-0.5">
+                  Open to full-time &amp; freelance opportunities
+                </p>
               </div>
             </div>
           </div>
@@ -192,7 +186,7 @@ export default function Contact() {
                     name="name"
                     placeholder="Rohit Sharma"
                     required
-                    className="w-full p-3.5 rounded-xl bg-black/20 border border-white/10 focus:border-cyan-400 focus:bg-black/40 outline-none text-white placeholder:text-gray-600 transition text-sm"
+                    className="w-full p-3.5 rounded-xl bg-black/20 border border-white/10 focus:border-[var(--accent-1)] focus:bg-black/40 outline-none text-white placeholder:text-gray-600 transition text-sm"
                   />
                 </div>
                 <div>
@@ -204,7 +198,7 @@ export default function Contact() {
                     name="email"
                     placeholder="rohit@example.com"
                     required
-                    className="w-full p-3.5 rounded-xl bg-black/20 border border-white/10 focus:border-cyan-400 focus:bg-black/40 outline-none text-white placeholder:text-gray-600 transition text-sm"
+                    className="w-full p-3.5 rounded-xl bg-black/20 border border-white/10 focus:border-[var(--accent-1)] focus:bg-black/40 outline-none text-white placeholder:text-gray-600 transition text-sm"
                   />
                 </div>
               </div>
@@ -217,7 +211,7 @@ export default function Contact() {
                   type="text"
                   name="subject"
                   placeholder="Project collaboration / Job Opportunity"
-                  className="w-full p-3.5 rounded-xl bg-black/20 border border-white/10 focus:border-cyan-400 focus:bg-black/40 outline-none text-white placeholder:text-gray-600 transition text-sm"
+                  className="w-full p-3.5 rounded-xl bg-black/20 border border-white/10 focus:border-[var(--accent-1)] focus:bg-black/40 outline-none text-white placeholder:text-gray-600 transition text-sm"
                 />
               </div>
 
@@ -230,14 +224,15 @@ export default function Contact() {
                   rows="5"
                   placeholder="Tell me about your project or opportunity..."
                   required
-                  className="w-full p-3.5 rounded-xl bg-black/20 border border-white/10 focus:border-cyan-400 focus:bg-black/40 outline-none text-white placeholder:text-gray-600 transition text-sm resize-none"
+                  className="w-full p-3.5 rounded-xl bg-black/20 border border-white/10 focus:border-[var(--accent-1)] focus:bg-black/40 outline-none text-white placeholder:text-gray-600 transition text-sm resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="flex justify-center items-center gap-3 w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-bold hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="flex justify-center items-center gap-3 w-full py-3.5 rounded-xl theme-gradient-btn font-bold hover:scale-[1.02] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                style={{ boxShadow: "0 0 25px var(--accent-glow)" }}
               >
                 {loading ? (
                   <>

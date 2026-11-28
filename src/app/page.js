@@ -1,4 +1,3 @@
-
 import Projects from "@/components/Projects";
 import WorkExperience from "@/components/WorkExperience";
 import Skills from "@/components/Skills";
@@ -9,7 +8,7 @@ import About from "./about/page";
 
 export default function Home() {
   return (
-    <main className="flex flex-col w-full bg-[#050816] text-white">
+    <main className="flex flex-col w-full bg-[var(--background)] text-[var(--foreground)]">
       <Profile />
       <About />
       <Skills />

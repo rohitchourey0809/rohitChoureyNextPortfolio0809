@@ -3,6 +3,7 @@ import "./globals.css";
 import Footer from "@/components/Footer";
 import NavMenu from "@/components/NavMenu";
 import ScrollProgress from "@/components/ScrollProgress";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,14 +38,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="cyber" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#050816]`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ScrollProgress />
-        <NavMenu />
-        {children}
-        <Footer />
+        <ThemeProvider>
+          <ScrollProgress />
+          <NavMenu />
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

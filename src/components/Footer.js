@@ -20,9 +20,12 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#050816] text-white border-t border-white/10 overflow-hidden">
+    <footer className="relative bg-[var(--background)] text-[var(--foreground)] border-t border-white/10 overflow-hidden">
       {/* Glow */}
-      <div className="absolute left-1/2 -translate-x-1/2 bottom-0 w-72 h-72 bg-blue-500/15 blur-[100px] rounded-full" />
+      <div
+        className="absolute left-1/2 -translate-x-1/2 bottom-0 w-72 h-72 blur-[100px] rounded-full pointer-events-none"
+        style={{ backgroundColor: "var(--glow-1)" }}
+      />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -34,11 +37,17 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center text-black font-black text-lg">
+              <div
+                className="w-11 h-11 rounded-2xl flex items-center justify-center text-black font-black text-lg"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3))",
+                }}
+              >
                 RC
               </div>
               <div>
-                <h2 className="font-bold text-lg bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+                <h2 className="font-bold text-lg theme-gradient-text">
                   Rohit Chourey
                 </h2>
                 <p className="text-xs text-gray-500">Full Stack Developer</p>
@@ -60,7 +69,7 @@ export default function Footer() {
                 <li key={link.id}>
                   <button
                     onClick={() => scrollTo(link.id)}
-                    className="text-gray-500 hover:text-cyan-400 transition text-sm"
+                    className="text-gray-500 hover:text-[var(--accent-1)] transition text-sm cursor-pointer"
                   >
                     {link.label}
                   </button>
@@ -87,14 +96,14 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/rohitchourey0809/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 hover:text-blue-300 hover:border-blue-400/40 transition"
+                className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-1)] hover:opacity-80 transition"
               >
                 <FaLinkedin />
               </a>
             </div>
             <a
               href="mailto:tech.rohitchourey@gmail.com"
-              className="text-gray-500 hover:text-cyan-400 transition text-sm"
+              className="text-gray-500 hover:text-[var(--accent-1)] transition text-sm"
             >
               tech.rohitchourey@gmail.com
             </a>
@@ -114,7 +123,7 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 hover:bg-cyan-500/20 hover:scale-110 transition"
+            className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-1)] hover:scale-110 transition cursor-pointer"
             aria-label="Scroll to top"
           >
             <FaArrowUp className="text-sm" />
