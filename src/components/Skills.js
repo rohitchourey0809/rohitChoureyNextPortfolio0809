@@ -1,424 +1,158 @@
 "use client";
 
 import { motion } from "framer-motion";
-
 import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaReact,
-  FaNodeJs,
-  FaGit,
-  FaGithub,
-  FaDatabase,
+  FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs,
+  FaGit, FaGithub, FaDatabase, FaCode,
 } from "react-icons/fa";
-
 import {
-  SiNextdotjs,
-  SiRedux,
-  SiExpress,
-  SiMongodb,
-  SiTailwindcss,
-  SiChakraui,
-  SiMysql,
-  SiJson,
-  SiAngular,
-  SiReduxsaga,
-  SiTypescript,
+  SiNextdotjs, SiRedux, SiExpress, SiMongodb,
+  SiTailwindcss, SiChakraui, SiMysql, SiAngular,
+  SiReduxsaga, SiTypescript, SiDotnet,
 } from "react-icons/si";
 
-
 const skillGroups = [
-
   {
     title: "Frontend Development",
-
+    emoji: "🎨",
     skills: [
-      {
-        name: "HTML5",
-        icon: <FaHtml5 />
-      },
-      {
-        name: "CSS3",
-        icon: <FaCss3Alt />
-      },
-      {
-        name: "JavaScript",
-        icon: <FaJs />
-      },
-      {
-        name: "TypeScript",
-        icon: <SiTypescript />
-      },
-      {
-        name: "React.js",
-        icon: <FaReact />
-      },
-      {
-        name: "Next.js",
-        icon: <SiNextdotjs />
-      },
-      {
-        name: "Angular",
-        icon: <SiAngular />
-      },
-      {
-        name: "Tailwind CSS",
-        icon: <SiTailwindcss />
-      },
-      {
-        name: "Material UI",
-        icon: <SiChakraui />
-      },
-    ]
+      { name: "HTML5", icon: <FaHtml5 />, level: 95, color: "#E34F26" },
+      { name: "CSS3", icon: <FaCss3Alt />, level: 92, color: "#1572B6" },
+      { name: "JavaScript", icon: <FaJs />, level: 90, color: "#F7DF1E" },
+      { name: "TypeScript", icon: <SiTypescript />, level: 82, color: "#3178C6" },
+      { name: "React.js", icon: <FaReact />, level: 93, color: "#61DAFB" },
+      { name: "Next.js", icon: <SiNextdotjs />, level: 88, color: "#FFFFFF" },
+      { name: "Angular", icon: <SiAngular />, level: 72, color: "#DD0031" },
+      { name: "Tailwind CSS", icon: <SiTailwindcss />, level: 90, color: "#06B6D4" },
+      { name: "Chakra UI", icon: <SiChakraui />, level: 80, color: "#319795" },
+    ],
   },
-
-
   {
     title: "State Management",
-
+    emoji: "⚙️",
     skills: [
-      {
-        name: "Redux Toolkit",
-        icon: <SiRedux />
-      },
-      {
-        name: "Redux Saga",
-        icon: <SiReduxsaga />
-      }
-    ]
-
+      { name: "Redux Toolkit", icon: <SiRedux />, level: 88, color: "#764ABC" },
+      { name: "Redux Saga", icon: <SiReduxsaga />, level: 75, color: "#89D96D" },
+    ],
   },
-
-
   {
     title: "Backend & Database",
-
+    emoji: "🛠️",
     skills: [
-      {
-        name: "Node.js",
-        icon: <FaNodeJs />
-      },
-      {
-        name: "Express.js",
-        icon: <SiExpress />
-      },
-      {
-        name: "MongoDB",
-        icon: <SiMongodb />
-      },
-      {
-        name: "MySQL",
-        icon: <SiMysql />
-      },
-      {
-        name: "SQL",
-        icon: <FaDatabase />
-      }
-    ]
-
+      { name: "Node.js", icon: <FaNodeJs />, level: 82, color: "#339933" },
+      { name: "Express.js", icon: <SiExpress />, level: 80, color: "#FFFFFF" },
+      { name: "ASP.NET Core", icon: <SiDotnet />, level: 72, color: "#512BD4" },
+      { name: "C#", icon: <FaCode />, level: 70, color: "#239120" },
+      { name: "MongoDB", icon: <SiMongodb />, level: 78, color: "#47A248" },
+      { name: "MySQL", icon: <SiMysql />, level: 75, color: "#4479A1" },
+      { name: "SQL Server", icon: <FaDatabase />, level: 73, color: "#CC2927" },
+    ],
   },
-
-
   {
-    title: "Tools & Others",
-
+    title: "Tools & Workflow",
+    emoji: "🔧",
     skills: [
-      {
-        name: "Git",
-        icon: <FaGit />
-      },
-      {
-        name: "GitHub",
-        icon: <FaGithub />
-      },
-      {
-        name: "JSON Server",
-        icon: <SiJson />
-      }
-    ]
-
-  }
-
+      { name: "Git", icon: <FaGit />, level: 88, color: "#F05032" },
+      { name: "GitHub", icon: <FaGithub />, level: 90, color: "#FFFFFF" },
+    ],
+  },
 ];
 
-
-
-export default function Skills() {
-
+function SkillCard({ skill, index }) {
   return (
-
-    <section
-
-      id="skills"
-
-      className="
-relative
-py-24
-px-6
-bg-[#050816]
-text-white
-overflow-hidden
-"
-
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.05 }}
+      whileHover={{ y: -6, scale: 1.03 }}
+      className="group flex flex-col items-center gap-3 p-4 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 hover:border-cyan-400/30 transition-all duration-300 cursor-default"
     >
-
-
-      {/* Glow */}
-
+      {/* Icon */}
       <div
-
-        className="
-absolute
-top-20
-left-1/2
--translate-x-1/2
-w-96
-h-96
-bg-cyan-500/20
-blur-[120px]
-"
-
-      />
-
-
-
-      {/* Heading */}
-
-      <motion.div
-
-        initial={{
-          opacity: 0,
-          y: -20
-        }}
-
-        whileInView={{
-          opacity: 1,
-          y: 0
-        }}
-
-        viewport={{
-          once: true
-        }}
-
-        className="
-text-center
-mb-14
-"
-
+        className="text-4xl transition-transform duration-300 group-hover:scale-110"
+        style={{ color: skill.color }}
       >
-
-
-        <h2
-
-          className="
-text-4xl
-md:text-5xl
-font-extrabold
-bg-gradient-to-r
-from-cyan-400
-via-blue-500
-to-purple-500
-bg-clip-text
-text-transparent
-"
-
-        >
-
-          Technical Skills
-
-        </h2>
-
-
-        <p
-
-          className="
-text-gray-400
-mt-4
-"
-
-        >
-
-          Technologies I use to build scalable applications.
-
-        </p>
-
-
-      </motion.div>
-
-
-
-
-
-      {/* Skill Categories */}
-
-
-      <div
-
-        className="
-max-w-6xl
-mx-auto
-space-y-12
-"
-
-      >
-
-
-        {
-          skillGroups.map((group, index) => (
-
-
-            <motion.div
-
-              key={index}
-
-              initial={{
-                opacity: 0,
-                y: 30
-              }}
-
-              whileInView={{
-                opacity: 1,
-                y: 0
-              }}
-
-              viewport={{
-                once: true
-              }}
-
-              transition={{
-                duration: .5
-              }}
-
-            >
-
-
-              <h3
-
-                className="
-text-xl
-font-bold
-mb-6
-text-cyan-400
-"
-
-              >
-
-                {group.title}
-
-              </h3>
-
-
-
-
-              <div
-
-                className="
-grid
-grid-cols-2
-sm:grid-cols-3
-md:grid-cols-4
-lg:grid-cols-5
-gap-5
-"
-
-              >
-
-
-                {
-                  group.skills.map((skill, i) => (
-
-
-                    <motion.div
-
-                      key={i}
-
-                      whileHover={{
-                        y: -8,
-                        scale: 1.05
-                      }}
-
-                      transition={{
-                        type: "spring",
-                        stiffness: 250
-                      }}
-
-                      className="
-group
-h-32
-flex
-flex-col
-items-center
-justify-center
-rounded-2xl
-bg-white/5
-backdrop-blur-xl
-border
-border-white/10
-hover:border-cyan-400/40
-shadow-lg
-transition
-"
-
-                    >
-
-
-                      <div
-
-                        className="
-text-5xl
-text-cyan-400
-group-hover:scale-110
-transition
-"
-
-                      >
-
-                        {skill.icon}
-
-                      </div>
-
-
-
-                      <p
-
-                        className="
-mt-3
-text-sm
-text-gray-300
-"
-
-                      >
-
-                        {skill.name}
-
-                      </p>
-
-
-                    </motion.div>
-
-
-                  ))
-
-                }
-
-
-              </div>
-
-
-            </motion.div>
-
-
-          ))
-
-        }
-
-
+        {skill.icon}
       </div>
 
+      {/* Name */}
+      <p className="text-sm font-medium text-gray-300 text-center leading-tight">
+        {skill.name}
+      </p>
 
-    </section>
-
+      {/* Progress Bar */}
+      <div className="w-full">
+        <div className="flex justify-between text-[10px] text-gray-500 mb-1">
+          <span>Proficiency</span>
+          <span className="text-cyan-400 font-semibold">{skill.level}%</span>
+        </div>
+        <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: `${skill.level}%` }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: index * 0.05, ease: "easeOut" }}
+            className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"
+          />
+        </div>
+      </div>
+    </motion.div>
   );
+}
 
+export default function Skills() {
+  return (
+    <section
+      id="skills"
+      className="relative py-24 px-6 bg-[#050816] text-white overflow-hidden"
+    >
+      {/* Glow */}
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/15 blur-[120px] rounded-full" />
+      <div className="absolute bottom-0 right-0 w-64 h-64 bg-purple-500/10 blur-[100px] rounded-full" />
+
+      {/* Heading */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="text-center mb-14"
+      >
+        <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-4">
+          What I Know
+        </span>
+        <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+          Technical Skills
+        </h2>
+        <p className="text-gray-400 mt-4">
+          Technologies I use to build scalable applications.
+        </p>
+      </motion.div>
+
+      {/* Skill Groups */}
+      <div className="max-w-6xl mx-auto space-y-14">
+        {skillGroups.map((group, groupIndex) => (
+          <motion.div
+            key={groupIndex}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: groupIndex * 0.1 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-2xl">{group.emoji}</span>
+              <h3 className="text-xl font-bold text-white">{group.title}</h3>
+              <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent ml-2" />
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              {group.skills.map((skill, i) => (
+                <SkillCard key={i} skill={skill} index={i} />
+              ))}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
 }

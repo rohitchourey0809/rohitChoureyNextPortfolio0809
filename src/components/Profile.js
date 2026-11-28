@@ -1,496 +1,296 @@
 "use client";
 
 import Image from "next/image";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   FaGithub,
   FaLinkedin,
   FaDownload,
   FaArrowRight,
+  FaMapMarkerAlt,
+  FaCircle,
 } from "react-icons/fa";
 
 import profileImage from "../utils/ResumeProfilePhotos.png";
 
+const ROLES = [
+  "Full Stack Developer",
+  "React.js Expert",
+  "Next.js Developer",
+  "Frontend Engineer",
+];
 
 const home = {
   name: "Rohit Chourey",
-  role: "Full Stack Developer",
+  location: "Hyderabad, India",
   resume:
     "https://drive.google.com/drive/folders/1ZHSPndp_fxwurkL9sL87q8Qqop3lWUF6?usp=drive_link",
-
   social: {
     github: "https://github.com/rohitchourey0809",
-    linkedin:
-      "https://www.linkedin.com/in/rohitchourey0809/",
+    linkedin: "https://www.linkedin.com/in/rohitchourey0809/",
   },
 };
 
+function TypewriterRole() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
-export default function Profile() {
+  useEffect(() => {
+    const current = ROLES[roleIndex];
+    let timeout;
 
-  const {
-    name,
-    role,
-    resume,
-    social
-  } = home;
+    if (!deleting && displayed.length < current.length) {
+      timeout = setTimeout(
+        () => setDisplayed(current.slice(0, displayed.length + 1)),
+        70
+      );
+    } else if (!deleting && displayed.length === current.length) {
+      timeout = setTimeout(() => setDeleting(true), 1800);
+    } else if (deleting && displayed.length > 0) {
+      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40);
+    } else if (deleting && displayed.length === 0) {
+      setDeleting(false);
+      setRoleIndex((i) => (i + 1) % ROLES.length);
+    }
 
+    return () => clearTimeout(timeout);
+  }, [displayed, deleting, roleIndex]);
 
   return (
+    <span className="text-cyan-400">
+      {displayed}
+      <span className="animate-pulse">|</span>
+    </span>
+  );
+}
 
+export default function Profile() {
+  const { name, location, resume, social } = home;
+
+  const stats = [
+    { value: "4+", label: "Years Experience", icon: "🏆" },
+    { value: "15+", label: "Projects Built", icon: "🚀" },
+    { value: "3", label: "Companies", icon: "🏢" },
+    { value: "10+", label: "Technologies", icon: "⚡" },
+  ];
+
+  return (
     <section
       id="profile"
-      className="
-      relative
-      min-h-screen
-      flex
-      items-center
-      overflow-hidden
-      px-6
-      py-24
-      bg-[#050816]
-      text-white
-      "
+      className="relative min-h-screen flex items-center overflow-hidden px-6 py-28 bg-[#050816] text-white"
     >
+      {/* Background Glows */}
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-cyan-500/10 blur-[160px] rounded-full" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-purple-500/10 blur-[140px] rounded-full" />
 
-
-      {/* Background Glow */}
-
+      {/* Subtle grid pattern */}
       <div
-        className="
-        absolute
-        top-20
-        left-1/2
-        -translate-x-1/2
-        w-[500px]
-        h-[500px]
-        bg-cyan-500/20
-        blur-[140px]
-        "
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(34,211,238,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.5) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
       />
 
-
-      <div
-        className="
-        max-w-7xl
-        mx-auto
-        grid
-        md:grid-cols-2
-        gap-12
-        items-center
-        relative
-        "
-      >
-
-
-
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative w-full">
         {/* LEFT CONTENT */}
-
         <motion.div
-
-          initial={{
-            opacity:0,
-            x:-50
-          }}
-
-          whileInView={{
-            opacity:1,
-            x:0
-          }}
-
-          viewport={{
-            once:true
-          }}
-
-          transition={{
-            duration:.6
-          }}
-
+          initial={{ opacity: 0, x: -60 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-
-
-          <p
-            className="
-            text-cyan-400
-            font-semibold
-            mb-4
-            "
+          {/* Status Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-sm font-medium mb-6"
           >
-            Hello, I'm 👋
+            <FaCircle className="text-[8px] animate-pulse" />
+            Open to Opportunities
+          </motion.div>
+
+          {/* Greeting */}
+          <p className="text-gray-400 font-medium mb-3 text-lg">
+            Hello, I&apos;m 👋
           </p>
 
-
-          <h1
-            className="
-            text-5xl
-            md:text-6xl
-            font-black
-            leading-tight
-            "
-          >
-
-            Rohit
-
-            <span
-              className="
-              block
-              bg-gradient-to-r
-              from-cyan-400
-              via-blue-500
-              to-purple-500
-              bg-clip-text
-              text-transparent
-              "
-            >
-              Chourey
+          {/* Name */}
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight tracking-tight mb-4">
+            {name.split(" ")[0]}{" "}
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+              {name.split(" ")[1]}
             </span>
-
           </h1>
 
-
-
-          <h2
-            className="
-            text-2xl
-            md:text-3xl
-            mt-5
-            text-gray-300
-            "
-          >
-
-            {role}
-
+          {/* Typewriter Role */}
+          <h2 className="text-2xl md:text-3xl font-semibold text-gray-200 min-h-[2.5rem] mb-2">
+            <TypewriterRole />
           </h2>
 
-
-
-          <p
-            className="
-            mt-6
-            text-gray-400
-            max-w-xl
-            leading-relaxed
-            text-lg
-            "
-          >
-
-            I build scalable and high-performance web
-            applications using React, Next.js, Node.js,
-            and modern backend technologies.
-            Passionate about creating clean,
-            user-focused digital experiences.
-
+          {/* Location */}
+          <p className="flex items-center gap-2 text-gray-500 text-sm mb-6">
+            <FaMapMarkerAlt className="text-cyan-400" />
+            {location}
           </p>
 
+          {/* Bio */}
+          <p className="text-gray-400 max-w-lg leading-relaxed text-base mb-8">
+            I build scalable, high-performance web applications using{" "}
+            <span className="text-cyan-400 font-medium">React</span>,{" "}
+            <span className="text-cyan-400 font-medium">Next.js</span>,{" "}
+            <span className="text-cyan-400 font-medium">Node.js</span>, and
+            modern backend technologies. Passionate about creating clean,
+            user-focused digital experiences that drive real business results.
+          </p>
 
-
-
-          {/* Buttons */}
-
-          <div
-            className="
-            flex
-            flex-wrap
-            gap-4
-            mt-8
-            "
-          >
-
-
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap gap-4 mb-8">
             <a
-
               href="#projects"
-
-              className="
-              flex
-              items-center
-              gap-2
-              px-6
-              py-3
-              rounded-xl
-              bg-gradient-to-r
-              from-cyan-400
-              to-blue-500
-              text-black
-              font-bold
-              hover:scale-105
-              transition
-              "
-
+              className="flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] transition-all duration-300"
             >
-
               View Projects
-
-              <FaArrowRight/>
-
+              <FaArrowRight />
             </a>
-
-
 
             <a
-
               href={resume}
-
               target="_blank"
-
-              className="
-              flex
-              items-center
-              gap-2
-              px-6
-              py-3
-              rounded-xl
-              border
-              border-white/20
-              hover:bg-white
-              hover:text-black
-              transition
-              "
-
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-7 py-3.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white hover:text-black backdrop-blur-sm font-semibold transition-all duration-300"
             >
-
-              <FaDownload/>
-
-              Resume
-
+              <FaDownload />
+              Download Resume
             </a>
-
-
           </div>
 
-
-
-
-          {/* Social */}
-
-          <div
-            className="
-            flex
-            gap-5
-            mt-8
-            text-2xl
-            "
-          >
-
+          {/* Social Links */}
+          <div className="flex gap-4 mb-10">
             <a
               href={social.github}
               target="_blank"
-              className="
-              text-gray-400
-              hover:text-white
-              transition
-              "
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-white/30 transition-all text-sm font-medium"
             >
-              <FaGithub/>
+              <FaGithub className="text-lg" />
+              GitHub
             </a>
-
-
             <a
               href={social.linkedin}
               target="_blank"
-              className="
-              text-blue-400
-              hover:text-blue-500
-              transition
-              "
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:text-blue-300 hover:border-blue-400/50 transition-all text-sm font-medium"
             >
-              <FaLinkedin/>
+              <FaLinkedin className="text-lg" />
+              LinkedIn
             </a>
-
           </div>
 
-
-
-          {/* Stats */}
-
-          <div
-            className="
-            flex
-            gap-8
-            mt-10
-            "
-          >
-
-            {[
-              ["4+","Years Experience"],
-              ["15+","Projects"],
-              ["10+","Technologies"]
-            ].map((item,index)=>(
-
-              <div key={index}>
-
-                <h3
-                  className="
-                  text-3xl
-                  font-bold
-                  text-cyan-400
-                  "
-                >
-                  {item[0]}
+          {/* Stats Row */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 + i * 0.1 }}
+                className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center hover:border-cyan-400/30 transition"
+              >
+                <div className="text-xl mb-1">{stat.icon}</div>
+                <h3 className="text-2xl font-black text-cyan-400">
+                  {stat.value}
                 </h3>
-
-                <p
-                  className="
-                  text-sm
-                  text-gray-400
-                  "
-                >
-                  {item[1]}
+                <p className="text-xs text-gray-500 mt-0.5 leading-tight">
+                  {stat.label}
                 </p>
-
-              </div>
-
+              </motion.div>
             ))}
-
-
           </div>
-
-
         </motion.div>
 
-
-
-
-
-        {/* RIGHT IMAGE */}
-
+        {/* RIGHT — Profile Image */}
         <motion.div
-
-          initial={{
-            opacity:0,
-            scale:.8
-          }}
-
-          whileInView={{
-            opacity:1,
-            scale:1
-          }}
-
-          viewport={{
-            once:true
-          }}
-
-          transition={{
-            duration:.7
-          }}
-
-          className="
-          flex
-          justify-center
-          relative
-          "
-
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center relative"
         >
+          {/* Floating Tech Badges */}
+          {[
+            { label: "React ⚛️", pos: "top-8 left-0", delay: 0 },
+            { label: "Next.js ▲", pos: "bottom-24 right-0", delay: 0.5 },
+            { label: "Node.js 🟢", pos: "top-1/2 -right-4", delay: 1 },
+          ].map((badge, i) => (
+            <motion.div
+              key={i}
+              animate={{ y: [0, i % 2 === 0 ? -12 : 12, 0] }}
+              transition={{
+                duration: 4 + i,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className={`absolute ${badge.pos} px-4 py-2 rounded-full bg-white/10 backdrop-blur-xl border border-white/15 text-sm font-medium shadow-lg z-10`}
+            >
+              {badge.label}
+            </motion.div>
+          ))}
 
+          {/* Profile Ring + Image */}
+          <div className="relative">
+            {/* Outer glow ring */}
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-500 blur-2xl opacity-20 scale-110" />
 
-
-          {/* Floating Skills */}
-
-          <motion.div
-
-            animate={{
-              y:[0,-15,0]
-            }}
-
-            transition={{
-              duration:4,
-              repeat:Infinity
-            }}
-
-            className="
-            absolute
-            top-10
-            left-0
-            px-4
-            py-2
-            rounded-full
-            bg-white/10
-            backdrop-blur-xl
-            border
-            border-white/10
-            "
-          >
-
-            React ⚛️
-
-          </motion.div>
-
-
-
-          <motion.div
-
-            animate={{
-              y:[0,15,0]
-            }}
-
-            transition={{
-              duration:5,
-              repeat:Infinity
-            }}
-
-            className="
-            absolute
-            bottom-20
-            right-0
-            px-4
-            py-2
-            rounded-full
-            bg-white/10
-            backdrop-blur-xl
-            border
-            border-white/10
-            "
-          >
-
-            Next.js ▲
-
-          </motion.div>
-
-
-
-
-          {/* Profile Image */}
-
-          <div
-            className="
-            relative
-            w-72
-            h-72
-            md:w-96
-            md:h-96
-            rounded-full
-            overflow-hidden
-            border-4
-            border-cyan-400/40
-            shadow-[0_0_80px_rgba(34,211,238,.25)]
-            "
-          >
-
-            <Image
-
-              src={profileImage}
-
-              alt={name}
-
-              fill
-
-              className="
-              object-cover
-              "
-
+            {/* Spinning ring */}
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-[-8px] rounded-full border-2 border-dashed border-cyan-400/30"
             />
 
+            {/* Profile Image */}
+            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-cyan-400/50 shadow-[0_0_60px_rgba(34,211,238,0.3)]">
+              <Image
+                src={profileImage}
+                alt={name}
+                fill
+                priority
+                className="object-cover"
+              />
+            </div>
+
+            {/* Experience badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.8 }}
+              className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-bold text-sm shadow-lg whitespace-nowrap"
+            >
+              4+ Years Experience 🚀
+            </motion.div>
           </div>
-
-
-
         </motion.div>
-
-
       </div>
 
-
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 text-xs"
+      >
+        <span>Scroll Down</span>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="w-5 h-8 rounded-full border-2 border-gray-600 flex items-start justify-center pt-1.5"
+        >
+          <div className="w-1 h-2 rounded-full bg-cyan-400" />
+        </motion.div>
+      </motion.div>
     </section>
-
   );
 }

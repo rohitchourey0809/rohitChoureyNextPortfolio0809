@@ -8,15 +8,14 @@ import GitHub from "@/components/Github";
 import About from "./about/page";
 
 export default function Home() {
-  
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gray-900 text-white">
+    <main className="flex flex-col w-full bg-[#050816] text-white">
       <Profile />
-      <About/>
+      <About />
       <Skills />
       <WorkExperience />
       <Projects />
-      <GitHub/>
+      <GitHub />
       <Contact />
     </main>
   );

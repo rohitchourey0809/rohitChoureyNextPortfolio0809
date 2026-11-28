@@ -5,14 +5,20 @@ import {
   FaBriefcase,
   FaMapMarkerAlt,
   FaCalendarAlt,
+  FaChevronDown,
+  FaChevronUp,
 } from "react-icons/fa";
-
+import { useState } from "react";
 
 const workExperienceData = [
   {
     company: "Aizen Algo Pvt. Ltd.",
+    role: "Full Stack Developer",
+    type: "Full-time",
     duration: "June 2026 – Present",
-    location: "Hyderabad",
+    location: "Hyderabad, India",
+    current: true,
+    tech: ["React.js", "ASP.NET Core", "C#", "SQL Server", "JWT"],
     responsibilities: [
       "Developed responsive web applications using React.js, JavaScript, HTML, CSS, and Bootstrap.",
       "Built and maintained RESTful APIs using ASP.NET Core and C#.",
@@ -22,11 +28,14 @@ const workExperienceData = [
       "Collaborated with cross-functional teams using Git and Agile methodologies.",
     ],
   },
-
   {
     company: "Ziptrrip.com",
-    duration: "July 2024 - May 2026",
-    location: "Mumbai",
+    role: "Frontend Developer",
+    type: "Full-time",
+    duration: "July 2024 – May 2026",
+    location: "Mumbai, India",
+    current: false,
+    tech: ["React.js", "Redux Toolkit", "Bootstrap", "REST APIs"],
     responsibilities: [
       "Developed responsive travel booking applications using React.js, JavaScript, HTML5, CSS3, and Bootstrap.",
       "Built airline, hotel, and cab booking modules with real-time inventory and pricing updates.",
@@ -36,11 +45,14 @@ const workExperienceData = [
       "Worked closely with backend, QA, and product teams in Agile environments.",
     ],
   },
-
   {
     company: "Indus Net Technologies",
-    duration: "Sep 2022 - Mar 2024",
-    location: "Kolkata",
+    role: "React Developer",
+    type: "Full-time",
+    duration: "Sep 2022 – Mar 2024",
+    location: "Kolkata, India",
+    current: false,
+    tech: ["React.js", "Next.js", "TypeScript", "REST APIs"],
     responsibilities: [
       "Developed reusable frontend components and responsive user interfaces.",
       "Implemented React Hooks for efficient state and data management.",
@@ -52,331 +64,155 @@ const workExperienceData = [
   },
 ];
 
-
-export default function WorkExperience() {
+function ExperienceCard({ job, index }) {
+  const [expanded, setExpanded] = useState(index === 0);
 
   return (
-
-    <section
-      id="work-experience"
-      className="
-      relative
-      py-24
-      px-6
-      overflow-hidden
-      "
+    <motion.div
+      initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6 }}
+      className={`relative md:flex ${
+        index % 2 === 0 ? "md:justify-start" : "md:justify-end"
+      }`}
     >
-
-      {/* Background Glow */}
-      <div
-        className="
-        absolute
-        top-40
-        left-1/2
-        -translate-x-1/2
-        w-96
-        h-96
-        bg-blue-500/20
-        blur-[120px]
-        "
-      />
-
-
-      {/* Heading */}
-
-      <motion.div
-
-        initial={{
-          opacity: 0,
-          y: -20
-        }}
-
-        whileInView={{
-          opacity: 1,
-          y: 0
-        }}
-
-        viewport={{
-          once: true
-        }}
-
-        className="
-        relative
-        text-center
-        mb-16
-        "
-
-      >
-
-        <h2
-          className="
-          text-4xl
-          md:text-5xl
-          font-extrabold
-          bg-gradient-to-r
-          from-cyan-400
-          via-blue-500
-          to-purple-500
-          bg-clip-text
-          text-transparent
-          "
-        >
-          Work Experience
-        </h2>
-
-
-        <p
-          className="
-          text-gray-400
-          mt-4
-          "
-        >
-          My professional journey building scalable web applications.
-        </p>
-
-
-      </motion.div>
-
-
-
-      {/* Timeline */}
-
-      <div
-        className="
-        relative
-        max-w-5xl
-        mx-auto
-        "
-      >
-
-
-        {/* Vertical Line */}
-
+      {/* Timeline Dot */}
+      <div className="absolute left-3 md:left-1/2 md:-translate-x-1/2 top-8 z-10">
         <div
-          className="
-          absolute
-          left-5
-          md:left-1/2
-          top-0
-          bottom-0
-          w-[2px]
-          bg-gradient-to-b
-          from-cyan-400
-          via-blue-500
-          to-purple-500
-          "
+          className={`w-5 h-5 rounded-full border-4 border-[#050816] ${
+            job.current
+              ? "bg-green-400 shadow-[0_0_12px_rgba(74,222,128,0.6)]"
+              : "bg-gradient-to-r from-cyan-400 to-blue-500"
+          }`}
         />
-
-
-
-        <div
-          className="
-          space-y-12
-          "
-        >
-
-
-          {workExperienceData.map((job, index) => (
-
-            <motion.div
-
-              key={index}
-
-              initial={{
-                opacity: 0,
-                x: index % 2 === 0 ? -50 : 50
-              }}
-
-              whileInView={{
-                opacity: 1,
-                x: 0
-              }}
-
-              viewport={{
-                once: true,
-                amount: .2
-              }}
-
-              transition={{
-                duration: .6
-              }}
-
-
-              className={`
-            relative
-            md:flex
-            ${index % 2 === 0
-                  ? "md:justify-start"
-                  : "md:justify-end"
-                }
-            `}
-
-            >
-
-
-              {/* Timeline Dot */}
-
-              <div
-                className="
-              absolute
-              left-3
-              md:left-1/2
-              md:-translate-x-1/2
-              top-8
-              w-5
-              h-5
-              rounded-full
-              bg-gradient-to-r
-              from-cyan-400
-              to-blue-500
-              border-4
-              border-[#050816]
-              "
-              />
-
-
-
-              {/* Card */}
-
-              <div
-                className="
-              ml-14
-              md:ml-0
-              md:w-[46%]
-              group
-              rounded-3xl
-              p-7
-              bg-white/5
-              backdrop-blur-xl
-              border
-              border-white/10
-              hover:border-cyan-400/40
-              transition
-              shadow-xl
-              "
-              >
-
-
-                <div
-                  className="
-                flex
-                items-center
-                gap-3
-                mb-4
-                "
-                >
-
-                  <div
-                    className="
-                  p-3
-                  rounded-xl
-                  bg-cyan-500/10
-                  text-cyan-400
-                  "
-                  >
-                    <FaBriefcase />
-                  </div>
-
-
-                  <h3
-                    className="
-                  text-xl
-                  font-bold
-                  text-white
-                  group-hover:text-cyan-400
-                  transition
-                  "
-                  >
-                    {job.company}
-                  </h3>
-
-                </div>
-
-
-
-                <div
-                  className="
-                flex
-                flex-wrap
-                gap-4
-                text-sm
-                text-gray-400
-                mb-5
-                "
-                >
-
-                  <span className="flex items-center gap-2">
-                    <FaCalendarAlt />
-                    {job.duration}
-                  </span>
-
-
-                  <span className="flex items-center gap-2">
-                    <FaMapMarkerAlt />
-                    {job.location}
-                  </span>
-
-
-                </div>
-
-
-
-                <ul
-                  className="
-                space-y-3
-                text-gray-300
-                text-sm
-                "
-                >
-
-                  {job.responsibilities.map((task, i) => (
-
-                    <li
-                      key={i}
-                      className="
-                    flex
-                    gap-3
-                    leading-relaxed
-                    "
-                    >
-
-                      <span
-                        className="
-                      mt-2
-                      w-2
-                      h-2
-                      rounded-full
-                      bg-cyan-400
-                      flex-shrink-0
-                      "
-                      />
-
-                      {task}
-
-                    </li>
-
-                  ))}
-
-
-                </ul>
-
-
-              </div>
-
-
-            </motion.div>
-
-
-          ))}
-
-
-        </div>
-
-
+        {job.current && (
+          <div className="absolute inset-0 w-5 h-5 rounded-full bg-green-400/40 animate-ping" />
+        )}
       </div>
 
+      {/* Card */}
+      <div className="ml-14 md:ml-0 md:w-[46%] group rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 hover:border-cyan-400/30 transition-all duration-300 shadow-xl overflow-hidden">
 
+        {/* Card Header */}
+        <div className="p-6 pb-0">
+          {/* Top Row */}
+          <div className="flex items-start justify-between gap-3 mb-3">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
+                <FaBriefcase />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition leading-tight">
+                  {job.company}
+                </h3>
+                <p className="text-cyan-400 text-sm font-semibold">{job.role}</p>
+              </div>
+            </div>
+            {job.current && (
+              <span className="flex-shrink-0 px-3 py-1 rounded-full bg-green-500/15 border border-green-500/30 text-green-400 text-xs font-semibold">
+                Current
+              </span>
+            )}
+          </div>
+
+          {/* Meta */}
+          <div className="flex flex-wrap gap-4 text-sm text-gray-400 mb-4">
+            <span className="flex items-center gap-1.5">
+              <FaCalendarAlt className="text-cyan-400/60 text-xs" />
+              {job.duration}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <FaMapMarkerAlt className="text-cyan-400/60 text-xs" />
+              {job.location}
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs">
+              {job.type}
+            </span>
+          </div>
+
+          {/* Tech Stack */}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {job.tech.map((t, i) => (
+              <span
+                key={i}
+                className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-xs font-medium"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Expandable Responsibilities */}
+        <div className="px-6 pb-6">
+          <button
+            onClick={() => setExpanded(!expanded)}
+            className="flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition font-medium mb-3"
+          >
+            {expanded ? <FaChevronUp className="text-xs" /> : <FaChevronDown className="text-xs" />}
+            {expanded ? "Hide Details" : "View Responsibilities"}
+          </button>
+
+          {expanded && (
+            <motion.ul
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="space-y-2.5 text-gray-300 text-sm"
+            >
+              {job.responsibilities.map((task, i) => (
+                <li key={i} className="flex gap-3 leading-relaxed">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0" />
+                  {task}
+                </li>
+              ))}
+            </motion.ul>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function WorkExperience() {
+  return (
+    <section
+      id="work-experience"
+      className="relative py-24 px-6 overflow-hidden bg-[#050816] text-white"
+    >
+      {/* Background Glow */}
+      <div className="absolute top-40 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/15 blur-[120px] rounded-full" />
+
+      {/* Heading */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="relative text-center mb-16"
+      >
+        <span className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-4">
+          Career Journey
+        </span>
+        <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+          Work Experience
+        </h2>
+        <p className="text-gray-400 mt-4 max-w-xl mx-auto">
+          My professional journey building scalable web applications across travel, finance, and digital products.
+        </p>
+      </motion.div>
+
+      {/* Timeline */}
+      <div className="relative max-w-5xl mx-auto">
+        {/* Vertical Line */}
+        <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-cyan-400 via-blue-500 to-purple-500 opacity-40" />
+
+        <div className="space-y-12">
+          {workExperienceData.map((job, index) => (
+            <ExperienceCard key={index} job={job} index={index} />
+          ))}
+        </div>
+      </div>
     </section>
-
   );
 }
