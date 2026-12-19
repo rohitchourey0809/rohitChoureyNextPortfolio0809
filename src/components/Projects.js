@@ -26,6 +26,41 @@ const techIcons = {
   ReduxToolkit: <SiRedux />,
 };
 
+const enterpriseProjects = [
+  {
+    name: "QualZen",
+    company: "Aizen Algo Pvt. Ltd.",
+    role: "Full Stack Web Developer",
+    description:
+      "Developing enterprise web applications using React.js and .NET with responsive user interfaces, REST API integration, and MySQL/PostgreSQL data management.",
+    stack: ["React.js", ".NET", "REST API", "MySQL", "PostgreSQL"],
+  },
+  {
+    name: "Ziptrrip – Corporate Travel Platform",
+    company: "Ziptrrip",
+    role: "Software Engineer",
+    description:
+      "Developed flight & hotel booking, multi-traveller selection, web check-in, and real-time inventory management features for corporate travel workflows.",
+    stack: ["React.js", "JavaScript", "Redux", "REST API", "HTML5", "CSS3"],
+  },
+  {
+    name: "SBI General Customer Portal",
+    company: "Indus Net Technologies",
+    role: "Associate Software Engineer",
+    description:
+      "Built responsive insurance product UIs with end-to-end REST API integration and optimized navigation using React.js and Next.js.",
+    stack: ["React.js", "Next.js", "Redux", "JavaScript", "REST API", "HTML5", "CSS3"],
+  },
+  {
+    name: "SBI General Rural Portal",
+    company: "Indus Net Technologies",
+    role: "Associate Software Engineer",
+    description:
+      "Developed agent registration, quote generation, commission management modules, and backend API integrations backed by SQL Server.",
+    stack: ["React.js", "Redux", "REST API", "SQL Server"],
+  },
+];
+
 export default function Projects() {
   const shouldReduceMotion = useReducedMotion();
   const [filter, setFilter] = useState("All");
@@ -68,8 +103,68 @@ export default function Projects() {
           Featured Projects
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-          Real-world applications built with modern frontend, backend and database technologies.
+          Real-world enterprise platforms and personal applications built with modern frontend, backend, and database technologies.
         </p>
+      </div>
+
+      {/* Professional / Enterprise Projects */}
+      <div className="relative z-10 mx-auto max-w-7xl mb-16">
+        <div className="flex items-center gap-3 mb-6">
+          <h3 className="text-xl sm:text-2xl font-bold text-white">
+            Professional Experience Projects
+          </h3>
+          <div className="flex-1 h-px bg-gradient-to-r from-white/15 to-transparent" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {enterpriseProjects.map((project, idx) => (
+            <motion.article
+              key={project.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.08 }}
+              className="rounded-3xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl theme-card-hover transition-all duration-300 shadow-lg flex flex-col"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <div>
+                  <h4 className="text-lg sm:text-xl font-bold text-white">
+                    {project.name}
+                  </h4>
+                  <p className="text-xs font-semibold text-[var(--accent-1)] mt-0.5">
+                    {project.company} · {project.role}
+                  </p>
+                </div>
+                <span className="px-3 py-1 rounded-full theme-accent-badge border text-[11px] font-semibold">
+                  Production
+                </span>
+              </div>
+
+              <p className="text-sm leading-6 text-slate-400 mt-3 flex-1">
+                {project.description}
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+
+      {/* Personal Projects Divider */}
+      <div className="relative z-10 mx-auto max-w-7xl mb-6 flex items-center gap-3">
+        <h3 className="text-xl sm:text-2xl font-bold text-white">
+          Personal &amp; Showcase Projects
+        </h3>
+        <div className="flex-1 h-px bg-gradient-to-r from-white/15 to-transparent" />
       </div>
 
       {/* Filter Tabs */}

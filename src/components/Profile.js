@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -15,7 +16,7 @@ import {
 import profileImage from "../utils/ResumeProfilePhotos.png";
 
 const ROLES = [
-  "Full Stack Developer",
+  "Full Stack Web Developer",
   "React.js Expert",
   "Next.js Developer",
   "Frontend Engineer",
@@ -164,15 +165,13 @@ export default function Profile() {
               <FaArrowRight />
             </a>
 
-            <a
-              href={resume}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/resume"
               className="flex items-center gap-2 px-7 py-3.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white hover:text-black backdrop-blur-sm font-semibold transition-all duration-300"
             >
               <FaDownload />
-              Download Resume
-            </a>
+              View / Download Resume
+            </Link>
           </div>
 
           {/* Social Links */}

@@ -3,12 +3,12 @@
 import { motion } from "framer-motion";
 import {
   FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs,
-  FaGit, FaGithub, FaDatabase, FaCode,
+  FaGit, FaGithub, FaDatabase, FaCode, FaServer,
 } from "react-icons/fa";
 import {
   SiNextdotjs, SiRedux, SiExpress, SiMongodb,
-  SiTailwindcss, SiChakraui, SiMysql, SiAngular,
-  SiReduxsaga, SiTypescript, SiDotnet,
+  SiTailwindcss, SiMui, SiMysql, SiAngular,
+  SiTypescript, SiDotnet, SiPostgresql, SiStrapi, SiReactivex,
 } from "react-icons/si";
 
 const skillGroups = [
@@ -16,36 +16,39 @@ const skillGroups = [
     title: "Frontend Development",
     emoji: "🎨",
     skills: [
-      { name: "HTML5", icon: <FaHtml5 />, level: 95, color: "#E34F26" },
-      { name: "CSS3", icon: <FaCss3Alt />, level: 92, color: "#1572B6" },
-      { name: "JavaScript", icon: <FaJs />, level: 90, color: "#F7DF1E" },
-      { name: "TypeScript", icon: <SiTypescript />, level: 82, color: "#3178C6" },
       { name: "React.js", icon: <FaReact />, level: 93, color: "#61DAFB" },
       { name: "Next.js", icon: <SiNextdotjs />, level: 88, color: "#FFFFFF" },
-      { name: "Angular", icon: <SiAngular />, level: 72, color: "#DD0031" },
+      { name: "JavaScript", icon: <FaJs />, level: 90, color: "#F7DF1E" },
+      { name: "TypeScript", icon: <SiTypescript />, level: 84, color: "#3178C6" },
+      { name: "HTML5", icon: <FaHtml5 />, level: 95, color: "#E34F26" },
+      { name: "CSS3", icon: <FaCss3Alt />, level: 92, color: "#1572B6" },
       { name: "Tailwind CSS", icon: <SiTailwindcss />, level: 90, color: "#06B6D4" },
-      { name: "Chakra UI", icon: <SiChakraui />, level: 80, color: "#319795" },
+      { name: "Material UI", icon: <SiMui />, level: 82, color: "#007FFF" },
+      { name: "Angular", icon: <SiAngular />, level: 72, color: "#DD0031" },
     ],
   },
   {
-    title: "State Management",
+    title: "State Management & Reactive",
     emoji: "⚙️",
     skills: [
-      { name: "Redux Toolkit", icon: <SiRedux />, level: 88, color: "#764ABC" },
-      { name: "Redux Saga", icon: <SiReduxsaga />, level: 75, color: "#89D96D" },
+      { name: "Redux / Toolkit", icon: <SiRedux />, level: 90, color: "#764ABC" },
+      { name: "RxJS", icon: <SiReactivex />, level: 76, color: "#B7178C" },
     ],
   },
   {
-    title: "Backend & Database",
+    title: "Backend & Databases",
     emoji: "🛠️",
     skills: [
       { name: "Node.js", icon: <FaNodeJs />, level: 82, color: "#339933" },
       { name: "Express.js", icon: <SiExpress />, level: 80, color: "#FFFFFF" },
-      { name: "ASP.NET Core", icon: <SiDotnet />, level: 72, color: "#512BD4" },
-      { name: "C#", icon: <FaCode />, level: 70, color: "#239120" },
-      { name: "MongoDB", icon: <SiMongodb />, level: 78, color: "#47A248" },
-      { name: "MySQL", icon: <SiMysql />, level: 75, color: "#4479A1" },
-      { name: "SQL Server", icon: <FaDatabase />, level: 73, color: "#CC2927" },
+      { name: "REST APIs", icon: <FaServer />, level: 90, color: "#22D3EE" },
+      { name: "ASP.NET Core", icon: <SiDotnet />, level: 74, color: "#512BD4" },
+      { name: "C#", icon: <FaCode />, level: 72, color: "#239120" },
+      { name: "Strapi CMS", icon: <SiStrapi />, level: 74, color: "#4945FF" },
+      { name: "MongoDB", icon: <SiMongodb />, level: 80, color: "#47A248" },
+      { name: "MySQL", icon: <SiMysql />, level: 78, color: "#4479A1" },
+      { name: "PostgreSQL", icon: <SiPostgresql />, level: 75, color: "#4169E1" },
+      { name: "SQL Server", icon: <FaDatabase />, level: 76, color: "#CC2927" },
     ],
   },
   {

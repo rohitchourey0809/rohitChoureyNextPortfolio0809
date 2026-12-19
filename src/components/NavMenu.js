@@ -130,15 +130,13 @@ const NavMenu = () => {
               <span>{theme === "cyber" ? "Cyber" : "Gold"}</span>
             </button>
 
-            <a
-              href="https://drive.google.com/drive/folders/1ZHSPndp_fxwurkL9sL87q8Qqop3lWUF6?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/resume"
               className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/20 text-gray-200 hover:bg-white hover:text-black transition text-sm font-medium"
             >
               <FaDownload className="text-xs" />
               Resume
-            </a>
+            </Link>
 
             <button
               onClick={() => scrollToSection("contact")}
@@ -205,15 +203,14 @@ const NavMenu = () => {
             </ul>
 
             <div className="flex flex-col gap-3">
-              <a
-                href="https://drive.google.com/drive/folders/1ZHSPndp_fxwurkL9sL87q8Qqop3lWUF6?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/resume"
+                onClick={() => setIsOpen(false)}
                 className="flex justify-center items-center gap-2 py-3 rounded-xl border border-white/20 text-white font-medium hover:bg-white/10 transition"
               >
                 <FaDownload />
                 Resume
-              </a>
+              </Link>
 
               <button
                 onClick={() => scrollToSection("contact")}

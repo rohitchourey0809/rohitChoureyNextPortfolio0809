@@ -13,59 +13,67 @@ import { useState } from "react";
 const workExperienceData = [
   {
     company: "Aizen Algo Pvt. Ltd.",
-    role: "Full Stack Developer",
+    role: "Software Engineer",
     type: "Full-time",
-    duration: "June 2026 – Present",
+    duration: "Jun 2026 – Present",
     location: "Hyderabad, India",
     current: true,
-    tech: ["React.js", "ASP.NET Core", "C#", "SQL Server", "JWT"],
+    tech: ["React.js", "TypeScript", "Tailwind CSS", "ASP.NET Core", "C#", "MySQL", "PostgreSQL"],
     responsibilities: [
-      "Developed responsive web applications using React.js, JavaScript, HTML, CSS, and Bootstrap.",
-      "Built and maintained RESTful APIs using ASP.NET Core and C#.",
-      "Integrated React frontend with .NET backend and optimized API performance.",
-      "Worked with SQL Server for database design, queries, and stored procedures.",
-      "Implemented JWT authentication and role-based authorization.",
-      "Collaborated with cross-functional teams using Git and Agile methodologies.",
+      "Developed responsive and reusable web applications using React.js, TypeScript, HTML5, CSS3, and Tailwind CSS.",
+      "Integrated REST APIs built with ASP.NET Core and C# to enable seamless frontend-backend communication.",
+      "Improved application performance through component optimization and code reviews while following Agile development practices.",
     ],
   },
   {
-    company: "Ziptrrip.com",
-    role: "Frontend Developer",
+    company: "Ziptrrip",
+    role: "Software Engineer",
     type: "Full-time",
-    duration: "July 2024 – May 2026",
-    location: "Mumbai, India",
+    duration: "Jun 2024 – May 2026",
+    location: "Bengaluru, India",
     current: false,
-    tech: ["React.js", "Redux Toolkit", "Bootstrap", "REST APIs"],
+    tech: ["React.js", "Redux", "JavaScript", "REST APIs", "HTML5", "CSS3"],
     responsibilities: [
-      "Developed responsive travel booking applications using React.js, JavaScript, HTML5, CSS3, and Bootstrap.",
-      "Built airline, hotel, and cab booking modules with real-time inventory and pricing updates.",
-      "Integrated REST APIs for live booking data, search results, and reservation workflows.",
-      "Created reusable React components and managed state using Redux Toolkit.",
-      "Improved performance using lazy loading, code splitting, memoization, and optimized API handling.",
-      "Worked closely with backend, QA, and product teams in Agile environments.",
+      "Developed travel booking modules for flights and hotels using React.js and Redux.",
+      "Built Multi-Traveller Selection, Hotel Booking, and Web Check-In features to improve customer experience.",
+      "Developed inventory management functionality with real-time availability updates.",
+      "Collaborated with backend teams to integrate REST APIs and deliver scalable solutions.",
     ],
   },
   {
     company: "Indus Net Technologies",
-    role: "React Developer",
+    role: "Associate Software Engineer",
     type: "Full-time",
-    duration: "Sep 2022 – Mar 2024",
+    duration: "Sep 2022 – Jun 2024",
     location: "Kolkata, India",
     current: false,
-    tech: ["React.js", "Next.js", "TypeScript", "REST APIs"],
+    tech: ["React.js", "Next.js", "Redux", "Context API", "REST APIs", "SQL Server"],
     responsibilities: [
-      "Developed reusable frontend components and responsive user interfaces.",
-      "Implemented React Hooks for efficient state and data management.",
-      "Integrated RESTful APIs for dynamic application workflows.",
-      "Built dynamic pages using Next.js routing and server-side features.",
-      "Developed multilingual pages using Next.js file-based routing.",
-      "Collaborated with UX designers, backend developers, and QA teams.",
+      "Created and maintained modular, reusable React components for building responsive user interfaces.",
+      "Implemented state management using React state, Context API, and Redux.",
+      "Utilized Next.js for client-side and server-side routing to ensure smooth navigation and optimized performance.",
+      "Designed and worked with databases to ensure efficient data storage and retrieval.",
+      "Identified and resolved technical issues and bugs across production modules.",
+    ],
+  },
+  {
+    company: "Fusion Microfinance Pvt. Ltd.",
+    role: "Audit Officer",
+    type: "Full-time",
+    duration: "Oct 2020 – Jan 2022",
+    location: "Rajasthan, India",
+    current: false,
+    tech: ["Compliance", "Reporting", "Process Audits", "Documentation"],
+    responsibilities: [
+      "Conducted branch audits and verified operational compliance with company policies.",
+      "Prepared audit reports, identified process gaps, and recommended corrective actions.",
+      "Coordinated with branch teams to improve operational efficiency and documentation accuracy.",
     ],
   },
 ];
 
 function ExperienceCard({ job, index }) {
-  const [expanded, setExpanded] = useState(index === 0);
+  const [expanded, setExpanded] = useState(index < 2);
 
   return (
     <motion.div
@@ -203,7 +211,7 @@ export default function WorkExperience() {
           Work Experience
         </h2>
         <p className="text-gray-400 mt-4 max-w-xl mx-auto">
-          My professional journey building scalable web applications across travel, finance, and digital products.
+          My professional journey building scalable web applications across travel, insurance, and enterprise products.
         </p>
       </motion.div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   FaCode,
@@ -8,40 +9,63 @@ import {
   FaLaptopCode,
   FaUserTie,
   FaGraduationCap,
+  FaCertificate,
 } from "react-icons/fa";
 
 const highlights = [
   {
     icon: <FaCode />,
-    title: "Frontend Development",
+    title: "Frontend Architecture",
     description:
-      "Building modern, responsive interfaces using React, Next.js, TypeScript and Tailwind CSS.",
+      "Building modular, reusable UI components with React.js, Next.js, TypeScript, Tailwind CSS, and Material UI.",
   },
   {
     icon: <FaDatabase />,
-    title: "Backend Development",
+    title: "Backend & Databases",
     description:
-      "Creating scalable APIs and backend services using Node.js, Express, ASP.NET Core and databases.",
+      "Integrating and building REST APIs with Node.js, Express.js, ASP.NET Core, MongoDB, MySQL, PostgreSQL, and SQL Server.",
   },
   {
     icon: <FaRocket />,
     title: "Performance Focus",
     description:
-      "Optimizing applications with clean architecture, reusable components and efficient data handling.",
+      "Optimizing rendering, routing, and API workflows for smooth, fast, scalable web applications.",
   },
   {
     icon: <FaLaptopCode />,
-    title: "Problem Solving",
+    title: "Agile Delivery",
     description:
-      "Transforming business requirements into reliable and user-friendly digital solutions.",
+      "Collaborating with cross-functional Agile teams to deliver reliable, maintainable software solutions.",
   },
 ];
 
 const quickFacts = [
-  { icon: <FaUserTie />, label: "Role", value: "Full Stack Developer" },
+  { icon: <FaUserTie />, label: "Role", value: "Full Stack Web Developer" },
   { icon: <FaGraduationCap />, label: "Experience", value: "4+ Years" },
-  { icon: "📍", label: "Location", value: "Hyderabad, India" },
-  { icon: "💼", label: "Available", value: "Open to Opportunities" },
+  { icon: "📍", label: "Hometown / Base", value: "Itarsi, MP · Working in Hyderabad" },
+  { icon: "💼", label: "Availability", value: "Open to Opportunities" },
+];
+
+const education = [
+  {
+    degree: "Master of Business Administration (MBA)",
+    school: "Bhabha University, Bhopal",
+    period: "June 2018 – July 2020",
+    score: "65%",
+  },
+  {
+    degree: "B.E. – Mechanical Engineering",
+    school: "RGPV University, Bhopal",
+    period: "2013 – 2017",
+    score: "7.9 CGPA",
+  },
+];
+
+const certificates = [
+  {
+    title: "Full Stack Web Development",
+    issuer: "Masai School",
+  },
 ];
 
 export default function About() {
@@ -74,7 +98,7 @@ export default function About() {
           About Me
         </h2>
         <p className="text-gray-400 mt-4">
-          A passionate developer creating scalable web experiences.
+          Full Stack Web Developer with 4+ years of experience building scalable applications.
         </p>
       </motion.div>
 
@@ -92,36 +116,34 @@ export default function About() {
             <span className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-1)] flex items-center justify-center text-sm">
               👨‍💻
             </span>
-            My Story
+            Professional Summary
           </h3>
 
           <p className="text-gray-300 text-base leading-relaxed mb-4">
-            I am a{" "}
-            <span className="text-[var(--accent-1)] font-semibold">Full Stack Developer</span>{" "}
-            with{" "}
+            Full Stack Web Developer with{" "}
             <span className="text-white font-semibold">4+ years of experience</span>{" "}
-            building modern, scalable, and high-performance web applications.
+            designing and developing scalable, responsive, and high-performance web applications.
           </p>
 
           <p className="text-gray-400 text-base leading-relaxed mb-4">
-            I specialize in{" "}
+            Experienced in{" "}
             <span className="text-[var(--accent-1)] font-medium">React.js</span>,{" "}
             <span className="text-[var(--accent-1)] font-medium">Next.js</span>,{" "}
+            <span className="text-[var(--accent-1)] font-medium">JavaScript</span>,{" "}
             <span className="text-[var(--accent-1)] font-medium">TypeScript</span>,{" "}
-            <span className="text-[var(--accent-1)] font-medium">Node.js</span>, and backend API
-            development including{" "}
-            <span className="text-[var(--accent-1)] font-medium">ASP.NET Core</span> and{" "}
-            <span className="text-[var(--accent-1)] font-medium">SQL Server</span>.
+            <span className="text-[var(--accent-1)] font-medium">Node.js</span>,{" "}
+            <span className="text-[var(--accent-1)] font-medium">Redux</span>, and REST APIs,
+            with strong knowledge of MongoDB, SQL, and modern frontend architecture.
           </p>
 
           <p className="text-gray-400 text-base leading-relaxed">
-            My goal is to build products that provide excellent user experiences
-            while following best practices in performance, scalability, and code
-            quality.
+            Skilled in building reusable components, optimizing application performance,
+            integrating backend services, and collaborating with cross-functional Agile teams
+            to deliver high-quality software solutions.
           </p>
 
           <div className="mt-6 pt-6 border-t border-white/10 flex flex-wrap gap-2">
-            {["Problem Solver", "Team Player", "Quick Learner", "Detail-Oriented"].map(
+            {["Agile Teams", "Reusable Components", "REST API Integration", "Performance Optimization"].map(
               (tag) => (
                 <span
                   key={tag}
@@ -167,17 +189,13 @@ export default function About() {
             </motion.div>
           ))}
 
-          {/* CTA */}
-          <motion.a
-            href="https://drive.google.com/drive/folders/1ZHSPndp_fxwurkL9sL87q8Qqop3lWUF6?usp=drive_link"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.03 }}
-            className="mt-2 flex items-center justify-center gap-2 py-3.5 rounded-2xl theme-gradient-btn font-bold text-sm transition-all"
+          <Link
+            href="/resume"
+            className="mt-2 flex items-center justify-center gap-2 py-3.5 rounded-2xl theme-gradient-btn font-bold text-sm transition-all hover:scale-[1.03]"
             style={{ boxShadow: "0 0 25px var(--accent-glow)" }}
           >
-            📄 Download My Resume
-          </motion.a>
+            📄 View / Download My Resume
+          </Link>
         </motion.div>
       </div>
 
@@ -190,7 +208,7 @@ export default function About() {
           hidden: {},
           show: { transition: { staggerChildren: 0.1 } },
         }}
-        className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14"
       >
         {highlights.map((item, index) => (
           <motion.div
@@ -214,6 +232,75 @@ export default function About() {
           </motion.div>
         ))}
       </motion.div>
+
+      {/* Education & Certifications */}
+      <div className="relative max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="p-7 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 theme-card-hover transition"
+        >
+          <h3 className="text-xl font-bold text-white mb-5 flex items-center gap-3">
+            <span className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-1)] flex items-center justify-center">
+              <FaGraduationCap />
+            </span>
+            Education
+          </h3>
+          <div className="space-y-4">
+            {education.map((edu, i) => (
+              <div
+                key={i}
+                className="p-4 rounded-2xl bg-black/20 border border-white/5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-bold text-white text-sm">{edu.degree}</h4>
+                  <span className="px-2.5 py-0.5 rounded-full theme-accent-badge border text-xs font-semibold">
+                    {edu.score}
+                  </span>
+                </div>
+                <p className="text-[var(--accent-1)] text-xs font-medium mt-1">
+                  {edu.school}
+                </p>
+                <p className="text-gray-500 text-xs mt-1">{edu.period}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="p-7 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 theme-card-hover transition"
+        >
+          <h3 className="text-xl font-bold text-white mb-5 flex items-center gap-3">
+            <span className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-1)] flex items-center justify-center">
+              <FaCertificate />
+            </span>
+            Certifications
+          </h3>
+          <div className="space-y-4">
+            {certificates.map((cert, i) => (
+              <div
+                key={i}
+                className="p-5 rounded-2xl bg-black/20 border border-white/5 flex items-center justify-between gap-4"
+              >
+                <div>
+                  <h4 className="font-bold text-white text-base">{cert.title}</h4>
+                  <p className="text-[var(--accent-1)] text-sm font-medium mt-1">
+                    {cert.issuer}
+                  </p>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-semibold">
+                  Certified
+                </span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

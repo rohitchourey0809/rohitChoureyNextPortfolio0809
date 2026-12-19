@@ -115,3 +115,70 @@ section {
 *, *::before, *::after {
   box-sizing: border-box;
 }
+
+/* Keep resume sections clean white even with global section bg rule */
+.resume-section {
+  background-color: #ffffff !important;
+  scroll-margin-top: 0;
+}
+
+/* Clean A4 PDF print layout for /resume */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  nav,
+  footer,
+  .fixed {
+    display: none !important;
+  }
+
+  #resume-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8mm 12mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    font-size: 95% !important;
+    line-height: 1.32 !important;
+  }
+
+  #resume-sheet header {
+    padding-bottom: 6px !important;
+    margin-bottom: 8px !important;
+  }
+
+  #resume-sheet .resume-section {
+    margin-bottom: 8px !important;
+    break-inside: avoid;
+  }
+
+  #resume-sheet ul li {
+    margin-top: 1px !important;
+    line-height: 1.32 !important;
+  }
+
+  #resume-sheet .space-y-2 > * + * {
+    margin-top: 5px !important;
+  }
+
+  #resume-sheet .mb-2\.5 {
+    margin-bottom: 6px !important;
+  }
+
+  /* Hide extra wrapper padding during print so page 2 is never created */
+  .print\:p-0 {
+    padding: 0 !important;
+  }
+}

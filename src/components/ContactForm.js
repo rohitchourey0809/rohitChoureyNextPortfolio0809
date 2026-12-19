@@ -7,6 +7,8 @@ import {
   FaLinkedin,
   FaPaperPlane,
   FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaWhatsapp,
 } from "react-icons/fa";
 import { useState } from "react";
 
@@ -16,6 +18,18 @@ const contactInfo = [
     title: "Email",
     value: "tech.rohitchourey@gmail.com",
     link: "mailto:tech.rohitchourey@gmail.com",
+  },
+  {
+    icon: <FaPhoneAlt />,
+    title: "Phone",
+    value: "+91 9074052483",
+    link: "tel:+919074052483",
+  },
+  {
+    icon: <FaWhatsapp />,
+    title: "WhatsApp",
+    value: "Chat on WhatsApp",
+    link: "https://wa.me/919074052483",
   },
   {
     icon: <FaGithub />,
@@ -32,7 +46,7 @@ const contactInfo = [
   {
     icon: <FaMapMarkerAlt />,
     title: "Location",
-    value: "Hyderabad, India",
+    value: "Itarsi, Madhya Pradesh (Working in Hyderabad)",
     link: null,
   },
 ];
@@ -111,13 +125,13 @@ export default function Contact() {
               <Wrapper
                 key={index}
                 href={item.link}
-                target={item.link ? "_blank" : undefined}
-                rel={item.link ? "noopener noreferrer" : undefined}
-                className={`flex items-center gap-4 p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 theme-card-hover transition-all duration-300 group ${
+                target={item.link && item.link.startsWith("http") ? "_blank" : undefined}
+                rel={item.link && item.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                className={`flex items-center gap-4 p-4 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 theme-card-hover transition-all duration-300 group ${
                   item.link ? "cursor-pointer" : "cursor-default"
                 }`}
               >
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-[var(--accent-soft)] text-[var(--accent-1)] flex-shrink-0 group-hover:scale-110 transition-transform">
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center text-lg bg-[var(--accent-soft)] text-[var(--accent-1)] flex-shrink-0 group-hover:scale-110 transition-transform">
                   {item.icon}
                 </div>
                 <div className="min-w-0">
